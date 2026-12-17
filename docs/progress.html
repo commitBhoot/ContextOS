@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContextOS progress</title>
+<style>
+:root{--bg:#fbfaf8;--fg:#1d1c1a;--mut:#6b6862;--line:#d9d5cd;--card:#fff;--ok:#1f7a4d;--okbg:#e6f4ec;--now:#8a5a00;--nowbg:#fdf0d5}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--fg:#eceae5;--mut:#a19d95;--line:#383632;--card:#1f1e1c;--ok:#6fd3a0;--okbg:#17301f;--now:#f0c169;--nowbg:#35290f}}
+body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:14px/1.35 system-ui,sans-serif}
+.wrap{max-width:420px;margin:0 auto}
+h1{font-size:18px;margin:0}h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:22px 0 8px}
+.mut{color:var(--mut);font-size:12px}
+.n{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;text-align:center}
+.n small{display:block;color:var(--mut)}
+.done{border-color:var(--ok);background:var(--okbg)}
+.todo{border-style:dashed}
+.now{border-color:var(--now);background:var(--nowbg)}
+.a{text-align:center;color:var(--mut);line-height:1.2;margin:2px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.key{display:flex;gap:6px;margin-top:8px}.key span{font-size:11px;padding:1px 8px;border-radius:6px}
+</style></head><body><div class="wrap">
+<h1>ContextOS</h1>
+<div class="mut">Memory that survives a full context window · updated 2026-12-17</div>
+<div class="key"><span class="n done">done</span><span class="n now">needs you</span><span class="n todo">to do</span></div>
+
+<h2>How it works</h2>
+<div class="n done">You + Claude Code<small>chat fills the window</small></div>
+<div class="a">↓ hooks: reply · compact · end</div>
+<div class="n done">Saved on your computer<small>full history + short note</small></div>
+<div class="a">↓ new / cleared session reads the note</div>
+<div class="n done">Agent knows what you were doing</div>
+<div class="a">↕ share (off until you switch it on)</div>
+<div class="n done">Meko<small>same note, byte for byte</small></div>
+<div class="a">↓ pull</div>
+<div class="n todo">Another Claude session<small>pickup through Meko not tried live</small></div>
+
+<h2>Journey</h2>
+<div class="n done">1 · Capture, classify, search<small>ContextOS core in Python</small></div><div class="a">↓</div>
+<div class="n done">2 · Meko connected<small>10 memories + 56 files uploaded</small></div><div class="a">↓</div>
+<div class="n done">3 · Handoff note<small>worked live in a new session</small></div><div class="a">↓</div>
+<div class="n done">4 · Earlier sessions carried forward</div><div class="a">↓</div>
+<div class="n done">5 · Share through Meko<small>real round trip matched</small></div><div class="a">↓</div>
+<div class="n now">6 · Automatic sharing<small>built · switch it on to try live</small></div><div class="a">↓</div>
+<div class="n done">7 · Raise recall accuracy<small>32 of 32 twice with keyword search</small></div><div class="a">↓</div>
+<div class="n done">Ranked history search<small>optional command · keyword won</small></div><div class="a">↓</div>
+<div class="n done">Real new-session test<small>passed: note loaded, searched old detail</small></div><div class="a">↓</div>
+<div class="n todo">8 · Measure vs /compact</div><div class="a">↓</div>
+<div class="n todo">9 · Commit, demo, resume + LinkedIn</div>
+
+<h2>Measured so far</h2>
+<div class="two">
+<div class="n"><b>233</b><small>tests pass</small></div>
+<div class="n"><b>32 /32</b><small>recall: new note + history search</small></div>
+<div class="n"><b>0.6 s</b><small>to save a 9.7 MB chat</small></div>
+<div class="n"><b>6,166 bytes</b><small>shared and fetched unchanged</small></div>
+</div>
+<p class="mut">Keyword search, two runs, answered and graded by Haiku. Ranked search with fallback: 30 and 29 (Sonnet graded). One long chat.</p>
+</div></body></html>
